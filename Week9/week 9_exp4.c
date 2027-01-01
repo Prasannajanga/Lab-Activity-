@@ -1,0 +1,47 @@
+#include <stdio.h>
+
+int main()
+{
+    int n, i, carry = 1;
+    char binary[50], ones[50], twos[50];
+
+    printf("Enter the number of bits: ");
+    scanf("%d", &n);
+
+    printf("Enter the binary number: ");
+    scanf("%s", binary);
+
+    for (i = 0; i < n; i++)
+    {
+        if (binary[i] == '0')
+            ones[i] = '1';
+        else
+            ones[i] = '0';
+    }
+
+    ones[n] = '\0';
+
+    for (i = n - 1; i >= 0; i--)
+    {
+        if (ones[i] == '1' && carry == 1)
+        {
+            twos[i] = '0';
+        }
+        else if (ones[i] == '0' && carry == 1)
+        {
+            twos[i] = '1';
+            carry = 0;
+        }
+        else
+        {
+            twos[i] = ones[i];
+        }
+    }
+
+    twos[n] = '\0';
+
+    printf("One's complement: %s\n", ones);
+    printf("Two's complement: %s", twos);
+
+    return 0;
+}
